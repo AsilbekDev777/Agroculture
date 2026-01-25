@@ -1,0 +1,21 @@
+server:
+  service:
+    type: ClusterIP
+
+  persistentVolume:
+    enabled: false
+
+  global:
+    scrape_interval: 15s
+
+extraScrapeConfigs: |
+  - job_name: "agri-app"
+    metrics_path: "/actuator/prometheus"
+    static_configs:
+      - targets: ["agri-app.agri-app.svc.cluster.local:8081"]
+  
+
+prometheus-node-exporter:
+  enabled: true
+  hostRootFsMount:
+    enabled: false   # FIX: Docker Desktop uchun shart

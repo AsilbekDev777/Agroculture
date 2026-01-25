@@ -1,0 +1,25 @@
+adminUser: admin
+adminPassword: admin123
+
+service:
+  type: ClusterIP
+
+persistence:
+  enabled: false  # NEW: Pending bo‘lmasin (dev)
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://agri-prom-prometheus-server.agri-prometheus.svc.cluster.local
+        isDefault: true
+
+sidecar:
+  dashboards:
+    enabled: true
+    label: grafana_dashboard
+    labelValue: "1"
+    searchNamespace: agri-grafana
