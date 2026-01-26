@@ -1,2 +1,2 @@
-image: devasilbek/agriculture:4842fcc
+image: devasilbek/agriculture:ad1c16a
 imagePullPolicy: IfNotPresent
