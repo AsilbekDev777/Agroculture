@@ -36,8 +36,8 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build & Push Image
-        id: build
         run: |
+          set -e
           IMAGE="${{ secrets.DOCKERHUB_USERNAME }}/agriculture"
           TAG="${GITHUB_SHA::7}"
 
@@ -48,19 +48,22 @@ jobs:
           docker push "$IMAGE:$TAG"
           docker push "$IMAGE:latest"
 
-      - name: Update k8s/agriculture-app.yaml image tag
+      - name: Update manifest image tag (for Argo CD)
         run: |
           set -e
 
-          FILE="k8s/agriculture-app.yaml"
+          # IMPORTANT: Argo CD "path" ichidagi real manifest faylingizni ko'rsating
+          # Masalan: k8s/app/deployment.yaml yoki k8s/agriculture-app.yaml
+          FILE="k8s/app/deployment.yaml"
           test -f "$FILE"
 
-          # Replace only the tag part after ":" for the agriculture image line
-          # Expected line format: image: <user>/agriculture:<tag>
-          sed -i -E "s|(image:\s*${{ secrets.DOCKERHUB_USERNAME }}/agriculture:)[A-Za-z0-9._-]+|\1${TAG}|g" "$FILE"
+          echo "Updating $FILE to image: $IMAGE:$TAG"
+
+          # image: <user>/agriculture:<tag> satrini yangilaydi
+          sed -i -E "s|(image:\s*$IMAGE:)[A-Za-z0-9._-]+|\1$TAG|g" "$FILE"
 
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add "$FILE"
-          git commit -m "chore(ci): bump image tag to ${TAG}" || echo "No changes"
+          git commit -m "chore(ci): bump image tag to $TAG" || echo "No changes"
           git push
