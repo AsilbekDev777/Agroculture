@@ -105,13 +105,13 @@ java -jar target/agriculture.jar
 
 ## Grafana
 
-![Grafana](img1)
+![Grafana](img1.png)
 
 ---
 
 ## Argo-cd
 
-![Argo CD](img2)
+![Argo CD](img2.png)
 
 ---
 ---
