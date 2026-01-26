@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agriculture-app
+spec:
+  selector:
+    matchLabels:
+      app: agriculture-app
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: agriculture-app
+    spec:
+      containers:
+        - name: agriculture
+          image: agriculture:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8081
+          env:   # Setting Enviornmental Variables
+            - name: DB_HOST
+              value : mysql
+
+            - name: DB_PORT
+              value : '3306'
+
+            - name: DB_NAME  # Setting Database name from configMap
+              value : agri_db
+
+            - name: DB_USER  # Setting Database username from Secret
+              value :  agri_user
+
+            - name: DB_PASS # Setting Database password from Secret
+              value :  agri_pass
+---
+
+apiVersion: v1 # Kubernetes API version
+kind: Service # Kubernetes resource kind we are creating
+metadata: # Metadata of the resource kind we are creating
+  name: springboot-crud-svc
+spec:
+  selector:
+    app: agriculture-app
+  ports:
+    - protocol: "TCP"
+      port: 8081 # The port that the service is running on in the cluster
+      targetPort: 8081 # The port exposed by the service
+  type: NodePort # type of the service.
