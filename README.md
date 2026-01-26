@@ -95,6 +95,25 @@ Terminaldagi maxsus komandalar
 mvn clean package
 java -jar target/agriculture.jar
 ```
+### DevOps / Infrastructure
+- Docker
+- Kubernetes (kubeadm, single-node)
+- Argo CD (GitOps)
+- Prometheus & Grafana (Monitoring)
+
+---
+
+## Grafana
+
+![Grafana](img1)
+
+---
+
+## Argo-cd
+
+![Argo CD](img2)
+
+---
 ---
 ## Application Default Port
 
