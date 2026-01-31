@@ -104,14 +104,18 @@ java -jar target/agriculture.jar
 ---
 
 ## Grafana
-
-![Grafana](img1.png)
+- Logs:
+![Grafana](image2.png)
+- Metrics:
+![Grafana](image3.png)
+![Grafana](image4.png)
+![Grafana](image5.png)
 
 ---
 
 ## Argo-cd
 
-![Argo CD](img2.png)
+![Argo CD](image1.png)
 
 ---
 ---
