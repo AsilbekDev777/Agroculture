@@ -52,15 +52,13 @@ jobs:
         run: |
           set -e
 
-          # IMPORTANT: Argo CD "path" ichidagi real manifest faylingizni ko'rsating
-          # Masalan: k8s/app/deployment.yaml yoki k8s/agriculture-app.yaml
-          FILE="k8s/app/deployment.yaml"
+          FILE="k8s/deployment.yaml"
           test -f "$FILE"
 
           echo "Updating $FILE to image: $IMAGE:$TAG"
 
           # image: <user>/agriculture:<tag> satrini yangilaydi
-          sed -i -E "s|(image:\s*$IMAGE:)[A-Za-z0-9._-]+|\1$TAG|g" "$FILE"
+          sed -i -E "s|(image:\s*)$IMAGE:[A-Za-z0-9._-]+|\1$IMAGE:$TAG|g" "$FILE"
 
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
